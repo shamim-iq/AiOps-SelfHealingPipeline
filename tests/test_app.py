@@ -27,3 +27,10 @@ def test_unknown_city_uses_placeholder_data() -> None:
     assert body["source"] == "local-fixture"
     assert body["weather"]["city"] == "Chicago"
     assert body["weather"]["temperature_f"] is None
+
+
+def test_api_status_returns_service_readiness() -> None:
+    response = client.get("/api/status")
+
+    assert response.status_code == 200
+    assert response.json() == {"service": "weather", "status": "ready"}

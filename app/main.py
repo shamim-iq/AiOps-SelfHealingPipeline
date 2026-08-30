@@ -124,3 +124,8 @@ def health() -> dict[str, str]:
 @app.get("/ready")
 def ready() -> dict[str, str]:
     return {"status": "ready"}
+
+
+@app.get("/api/status")
+def api_status() -> dict[str, str]:
+    return {"service": "weather", "status": "ready"}
