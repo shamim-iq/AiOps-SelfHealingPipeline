@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WeatherWise</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="weather-app">
+      <section class="dashboard">
+        <aside class="side-panel">
+          <div class="brand"><span class="brand-mark" aria-hidden="true">☀</span> WeatherWise</div>
+          <form id="weather-form" class="search">
+            <label for="city">Location</label>
+            <div class="search-row">
+              <select id="city" name="city">
+                <option value="seattle">Seattle</option>
+                <option value="austin">Austin</option>
+                <option value="new-york" selected>New York</option>
+                <option value="unknown">Unknown city</option>
+              </select>
+              <button type="submit">Update</button>
+            </div>
+          </form>
+          <div class="unit-toggle" aria-label="Temperature unit">
+            <button class="unit-button active" type="button" data-unit="f">F</button>
+            <button class="unit-button" type="button" data-unit="c">C</button>
+          </div>
+          <section class="today-panel" aria-label="Today's weather details">
+            <div class="side-title">Today</div>
+            <div id="today-stats" class="today-stats">
+              <span class="muted">Loading details...</span>
+            </div>
+          </section>
+          <p id="location-note" class="location-note">New York, New York, USA</p>
+        </aside>
+
+        <section class="main-panel">
+          <header class="topbar">
+            <p id="place" class="place">New York, New York, USA</p>
+            <p id="date" class="date"></p>
+          </header>
+
+          <section id="weather-card" class="current-weather" aria-live="polite">
+            <span class="muted">Loading weather...</span>
+          </section>
+
+          <section class="atmosphere-strip" aria-label="Atmosphere details">
+            <button class="atmosphere-item active" type="button" data-sky="sunny">
+              <span aria-hidden="true">☀</span>
+              <strong>Sun</strong>
+            </button>
+            <button class="atmosphere-item" type="button" data-sky="cloudy">
+              <span aria-hidden="true">☁</span>
+              <strong>Cloud</strong>
+            </button>
+            <button class="atmosphere-item" type="button" data-sky="stormy">
+              <span aria-hidden="true">⚡</span>
+              <strong>Storm</strong>
+            </button>
+            <button class="atmosphere-item" type="button" data-sky="windy">
+              <span aria-hidden="true">≈</span>
+              <strong>Wind</strong>
+            </button>
+            <button class="atmosphere-item" type="button" data-sky="night">
+              <span aria-hidden="true">☾</span>
+              <strong>Moon</strong>
+            </button>
+          </section>
+
+          <section class="forecast-section">
+            <div class="section-title">
+              <span>5-day outlook</span>
+              <span>Tap a day</span>
+            </div>
+            <div id="forecast" class="forecast-grid"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

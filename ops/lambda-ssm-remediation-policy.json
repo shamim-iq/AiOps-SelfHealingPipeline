@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowApprovedSsmRunCommandForWeatherInstance",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:SendCommand"
+      ],
+      "Resource": [
+        "arn:aws:ec2:us-east-1:447182646004:instance/i-0fbe554d97e7d48b9",
+        "arn:aws:ssm:us-east-1::document/AWS-RunShellScript"
+      ]
+    }
+  ]
+}

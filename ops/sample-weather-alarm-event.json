@@ -1,0 +1,38 @@
+{
+  "version": "0",
+  "id": "sample-weather-alarm-event",
+  "detail-type": "CloudWatch Alarm State Change",
+  "source": "aws.cloudwatch",
+  "account": "447182646004",
+  "time": "2026-08-30T11:45:00Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:cloudwatch:us-east-1:447182646004:alarm:shp-weather-ec2-high-cpu"
+  ],
+  "detail": {
+    "alarmName": "shp-weather-ec2-high-cpu",
+    "state": {
+      "value": "ALARM",
+      "reason": "Sample event for handler validation."
+    },
+    "previousState": {
+      "value": "OK",
+      "reason": "Sample previous state."
+    },
+    "configuration": {
+      "metrics": [
+        {
+          "metricStat": {
+            "metric": {
+              "namespace": "AWS/EC2",
+              "name": "CPUUtilization",
+              "dimensions": {
+                "InstanceId": "i-0fbe554d97e7d48b9"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

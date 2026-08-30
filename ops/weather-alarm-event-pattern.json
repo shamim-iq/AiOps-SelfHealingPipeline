@@ -1,0 +1,14 @@
+{
+  "source": [
+    "aws.cloudwatch"
+  ],
+  "detail-type": [
+    "CloudWatch Alarm State Change"
+  ],
+  "detail": {
+    "alarmName": [
+      "shp-weather-ec2-status-check-failed",
+      "shp-weather-ec2-high-cpu"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "commands": [
+    "set -e",
+    "date -u",
+    "IMAGE_URI=\"__IMAGE_URI__\"",
+    "AWS_REGION=\"${IMAGE_URI#*.dkr.ecr.}\"",
+    "AWS_REGION=\"${AWS_REGION%%.amazonaws.com*}\"",
+    "REGISTRY=\"${IMAGE_URI%%/*}\"",
+    "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}",
+    "docker pull ${IMAGE_URI}",
+    "docker rm -f self-healing-weather || true",
+    "docker run -d --name self-healing-weather --restart unless-stopped -p 80:8000 ${IMAGE_URI}",
+    "sleep 5",
+    "docker ps --filter name=self-healing-weather --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'",
+    "for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1/health && exit 0; sleep 3; done; exit 1"
+  ]
+}

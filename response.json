@@ -1,0 +1,1 @@
+{"handled": true, "alarm_name": "shp-weather-ec2-high-cpu", "category": "ec2_high_cpu", "current_state": "ALARM", "remediation": {"attempted": true, "action": "inspect_host_load", "command_id": "7ea679c3-116a-4f1c-b531-7d52274630b4", "document": "AWS-RunShellScript"}}

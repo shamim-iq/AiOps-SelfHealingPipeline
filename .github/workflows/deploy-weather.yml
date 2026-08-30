@@ -1,0 +1,97 @@
+name: Deploy WeatherWise
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: self-healing-weather
+  CONTAINER_NAME: self-healing-weather
+
+jobs:
+  deploy:
+    name: Build, Push, And Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run tests
+        run: pytest
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push Docker image
+        env:
+          AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+        run: |
+          IMAGE_URI="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${APP_NAME}:${GITHUB_SHA}"
+          docker build -t "${IMAGE_URI}" .
+          docker push "${IMAGE_URI}"
+          echo "IMAGE_URI=${IMAGE_URI}" >> "${GITHUB_ENV}"
+
+      - name: Prepare SSM deployment parameters
+        shell: pwsh
+        run: |
+          $content = Get-Content ops/deploy-weather-from-ecr-parameters.json -Raw
+          $content = $content.Replace('__IMAGE_URI__', $env:IMAGE_URI)
+          $content | Set-Content ops/deploy-weather-from-ecr-parameters.rendered.json -NoNewline
+
+      - name: Deploy to EC2 through SSM
+        env:
+          EC2_INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
+        run: |
+          COMMAND_ID=$(aws ssm send-command \
+            --instance-ids "${EC2_INSTANCE_ID}" \
+            --document-name AWS-RunShellScript \
+            --comment "SelfHealingPipeline GitHub Actions deployment ${GITHUB_SHA}" \
+            --parameters file://ops/deploy-weather-from-ecr-parameters.rendered.json \
+            --query "Command.CommandId" \
+            --output text)
+          echo "COMMAND_ID=${COMMAND_ID}" >> "${GITHUB_ENV}"
+
+      - name: Wait for SSM deployment
+        env:
+          EC2_INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
+        run: |
+          aws ssm wait command-executed \
+            --command-id "${COMMAND_ID}" \
+            --instance-id "${EC2_INSTANCE_ID}"
+          aws ssm get-command-invocation \
+            --command-id "${COMMAND_ID}" \
+            --instance-id "${EC2_INSTANCE_ID}" \
+            --query "{Status:Status,ResponseCode:ResponseCode,Output:StandardOutputContent,Error:StandardErrorContent}" \
+            --output json
+
+      - name: Validate public health
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+        run: |
+          curl -fsS "${APP_URL}/health"
+          curl -fsS "${APP_URL}/ready"
