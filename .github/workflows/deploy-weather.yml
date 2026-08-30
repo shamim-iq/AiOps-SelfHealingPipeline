@@ -12,6 +12,7 @@ permissions:
 env:
   APP_NAME: self-healing-weather
   CONTAINER_NAME: self-healing-weather
+  PYTHONPATH: .
 
 jobs:
   deploy:
