@@ -1,0 +1,39 @@
+{
+  "version": "0",
+  "id": "sample-unknown-weather-alarm-event",
+  "detail-type": "CloudWatch Alarm State Change",
+  "source": "aws.cloudwatch",
+  "account": "447182646004",
+  "time": "2026-08-30T13:05:00Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:cloudwatch:us-east-1:447182646004:alarm:shp-weather-unclassified-latency"
+  ],
+  "detail": {
+    "alarmName": "shp-weather-unclassified-latency",
+    "state": {
+      "value": "ALARM",
+      "reason": "Sample unknown alarm for diagnosis payload validation."
+    },
+    "previousState": {
+      "value": "OK",
+      "reason": "Sample previous state."
+    },
+    "configuration": {
+      "metrics": [
+        {
+          "metricStat": {
+            "metric": {
+              "namespace": "SelfHealingPipeline/App",
+              "name": "LatencyP95",
+              "dimensions": {
+                "InstanceId": "i-0fbe554d97e7d48b9",
+                "Service": "weather"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

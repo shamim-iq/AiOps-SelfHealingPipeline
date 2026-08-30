@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "entries": {
+    "unknown_alarm|SelfHealingPipeline/App|LatencyP95|ec2_instance": {
+      "category": "app_latency",
+      "summary": "Weather app latency alarm is a known lab pattern for slow application responses.",
+      "recommended_next_step": "Review recent application changes and request latency before opening an AI-assisted fix workflow.",
+      "ai_required": false,
+      "approved_by": "iqbalshamim00@example.com",
+      "updated_at": "2026-08-30"
+    }
+  }
+}

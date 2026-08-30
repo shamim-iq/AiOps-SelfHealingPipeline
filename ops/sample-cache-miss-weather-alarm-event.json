@@ -1,0 +1,39 @@
+{
+  "version": "0",
+  "id": "sample-cache-miss-weather-alarm-event",
+  "detail-type": "CloudWatch Alarm State Change",
+  "source": "aws.cloudwatch",
+  "account": "447182646004",
+  "time": "2026-08-30T13:45:00Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:cloudwatch:us-east-1:447182646004:alarm:shp-weather-unclassified-error-rate"
+  ],
+  "detail": {
+    "alarmName": "shp-weather-unclassified-error-rate",
+    "state": {
+      "value": "ALARM",
+      "reason": "Sample cache miss alarm for Bedrock diagnosis validation."
+    },
+    "previousState": {
+      "value": "OK",
+      "reason": "Sample previous state."
+    },
+    "configuration": {
+      "metrics": [
+        {
+          "metricStat": {
+            "metric": {
+              "namespace": "SelfHealingPipeline/App",
+              "name": "ErrorRate",
+              "dimensions": {
+                "InstanceId": "i-0fbe554d97e7d48b9",
+                "Service": "weather"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

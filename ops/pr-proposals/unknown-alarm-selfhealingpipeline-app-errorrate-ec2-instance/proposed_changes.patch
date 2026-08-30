@@ -1,0 +1,26 @@
+diff --git a/app/main.py b/app/main.py
+--- a/app/main.py
++++ b/app/main.py
+@@ -124,3 +124,8 @@ def health() -> dict[str, str]:
+ @app.get("/ready")
+ def ready() -> dict[str, str]:
+     return {"status": "ready"}
++
++
++@app.get("/api/status")
++def api_status() -> dict[str, str]:
++    return {"service": "weather", "status": "ready"}
+diff --git a/tests/test_app.py b/tests/test_app.py
+--- a/tests/test_app.py
++++ b/tests/test_app.py
+@@ -27,3 +27,10 @@ def test_unknown_city_uses_placeholder_data() -> None:
+     assert body["source"] == "local-fixture"
+     assert body["weather"]["city"] == "Chicago"
+     assert body["weather"]["temperature_f"] is None
++
++
++def test_api_status_returns_service_readiness() -> None:
++    response = client.get("/api/status")
++
++    assert response.status_code == 200
++    assert response.json() == {"service": "weather", "status": "ready"}

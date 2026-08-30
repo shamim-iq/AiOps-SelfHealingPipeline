@@ -1,0 +1,63 @@
+{
+  "handled": true,
+  "alarm_name": "shp-weather-unclassified-error-rate",
+  "category": "unknown_alarm",
+  "current_state": "ALARM",
+  "remediation": {
+    "attempted": false,
+    "reason": "no_approved_remediation"
+  },
+  "diagnosis": {
+    "eligible": false,
+    "reason": "bedrock_diagnosis_generated",
+    "human_review_required": true,
+    "cache": {
+      "hit": false,
+      "fingerprint": "unknown_alarm|SelfHealingPipeline/App|ErrorRate|ec2_instance"
+    },
+    "ai_diagnosis": {
+      "attempted": true,
+      "model_id": "us.amazon.nova-micro-v1:0",
+      "status": "success",
+      "result": {
+        "category": "app_error_rate",
+        "suspected_cause": "The app is returning more failed responses than expected.",
+        "confidence": "medium",
+        "recommended_next_step": "Add a lightweight application status endpoint and test coverage so responders can distinguish app readiness from host health.",
+        "pr_workflow_recommended": true,
+        "safety_notes": "Human review is required before any change, merge, or deployment."
+      }
+    },
+    "payload": {
+      "schema": "self-healing-pipeline.diagnosis.v1",
+      "source": "aws.cloudwatch",
+      "detail_type": "CloudWatch Alarm State Change",
+      "region": "us-east-1",
+      "time": "2026-08-30T13:45:00Z",
+      "alarm": {
+        "name": "shp-weather-unclassified-error-rate",
+        "previous_state": "OK",
+        "current_state": "ALARM"
+      },
+      "resource": {
+        "type": "ec2_instance",
+        "id": "i-0fbe554d97e7d48b9"
+      },
+      "metric": {
+        "namespace": "SelfHealingPipeline/App",
+        "metric_name": "ErrorRate"
+      },
+      "classification": {
+        "category": "unknown_alarm",
+        "severity": "unknown",
+        "summary": "Unknown alarm changed state."
+      },
+      "controls": {
+        "raw_logs_included": false,
+        "ai_execution_allowed": false,
+        "automatic_pr_allowed": false,
+        "approved_remediation_only": true
+      }
+    }
+  }
+}
